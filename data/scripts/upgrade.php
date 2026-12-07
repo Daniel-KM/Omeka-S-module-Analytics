@@ -206,12 +206,26 @@ if (version_compare($oldVersion, '3.4.16', '<')) {
 
     // The indexes of the hits are updated in a background job, because the
     // table may be huge. The job is idempotent.
+    require_once dirname(__DIR__, 2) . '/src/Job/UpdateDatabaseIndexes.php';
     $hasNewIndex = (bool) $connection->executeQuery('SHOW INDEX FROM `hit` WHERE `Key_name` = "IDX_5AD22641F47645AEB23DB7B8"')->fetchOne();
-    $hasOldIndex = (bool) $connection->executeQuery('SHOW INDEX FROM `hit` WHERE `Non_unique` = 1 AND `Column_name` IN ("ip", "referrer", "user_agent", "accept_language")')->fetchOne();
+    // Any single-column index to remove triggers the job, not only the ones of
+    // the module Statistics.
+    $hasOldIndex = false;
+    foreach (\Analytics\Job\UpdateDatabaseIndexes::REMOVE as $table => $indexes) {
+        $singleColumns = $connection->executeQuery(
+            'SELECT MAX(`COLUMN_NAME`) FROM `information_schema`.`STATISTICS`
+            WHERE `TABLE_SCHEMA` = DATABASE() AND `TABLE_NAME` = ? AND `NON_UNIQUE` = 1
+            GROUP BY `INDEX_NAME` HAVING COUNT(*) = 1',
+            [$table]
+        )->fetchFirstColumn();
+        if (array_intersect($singleColumns, array_merge(...$indexes))) {
+            $hasOldIndex = true;
+            break;
+        }
+    }
     if (!$hasNewIndex || $hasOldIndex) {
         // Mark the module as upgraded and active, so the php-cli process of
         // the job can bootstrap it. So this block must remain the last one.
-        require_once dirname(__DIR__, 2) . '/src/Job/UpdateDatabaseIndexes.php';
 
         $moduleId = 'Analytics';
         $wasActive = (bool) $connection->executeQuery(
@@ -252,4 +266,20 @@ if (version_compare($oldVersion, '3.4.16', '<')) {
             ['job_id' => $job->getId()]
         ));
     }
+}
+
+if (version_compare($oldVersion, '3.4.18', '<')) {
+    // The table of hits may be huge, so the past hits of thumbnails are removed
+    // by the task, that rebuilds the statistics too.
+    $settings->delete('analytics_clean_hits_done');
+    $messenger->addWarning(new PsrMessage(
+        'The thumbnails (large, medium, square) are no longer counted as downloads. The past statistics of medias remain overcounted until you run the task "Analytics: Clean hits", available as a checkbox in the main settings and in the module Easy Admin: it removes the past hits of thumbnails and rebuilds the statistics.' // @translate
+    ));
+
+    if ($settings->get('analytics_excluded_paths') === null) {
+        $settings->set('analytics_excluded_paths', $this->getModuleConfig('settings')['analytics_excluded_paths']);
+    }
+    $messenger->addSuccess(new PsrMessage(
+        'A new option allows to set the url paths of technical pages and machine requests (feeds, api, sitemaps, etc.): they are no longer counted as hits, but by day and by path in the summary of the robots.' // @translate
+    ));
 }
