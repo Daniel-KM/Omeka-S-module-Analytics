@@ -148,6 +148,10 @@ class LogCurrentUrl extends AbstractPlugin
             'iiifsearch/hocr-page',
         ];
         $isFileRoute = in_array($routeName, $fileRoutes);
+        // The thumbnails are displayed in the pages, they are not downloads.
+        if ($isFileRoute && $this->isThumbnailType((string) $routeMatch->getParam('type'))) {
+            return null;
+        }
         if ($isFileRoute || in_array($routeName, $mediaPartRoutes)) {
             /** @var \Analytics\Stdlib\SegmentRecorder $segmentRecorder */
             $segmentRecorder = $this->services->get('Analytics\SegmentRecorder');
@@ -199,6 +203,15 @@ class LogCurrentUrl extends AbstractPlugin
             );
             return null;
         }
+    }
+
+    /**
+     * Check if a type of file is a thumbnail (large, medium, square, etc.).
+     */
+    protected function isThumbnailType(string $type): bool
+    {
+        $types = $this->services->get('Config')['thumbnails']['types'] ?? [];
+        return isset($types[$type]);
     }
 
     /**
