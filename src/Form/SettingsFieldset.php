@@ -5,6 +5,7 @@ namespace Analytics\Form;
 use Common\Form\Element as CommonElement;
 use Laminas\Form\Element;
 use Laminas\Form\Fieldset;
+use Omeka\Form\Element as OmekaElement;
 
 class SettingsFieldset extends Fieldset
 {
@@ -121,6 +122,19 @@ class SettingsFieldset extends Fieldset
                 ],
                 'attributes' => [
                     'id' => 'analytics_segments',
+                ],
+            ])
+            ->add([
+                'name' => 'analytics_excluded_paths',
+                'type' => OmekaElement\ArrayTextarea::class,
+                'options' => [
+                    'element_group' => 'analytics',
+                    'label' => 'Url paths not counted as hits', // @translate
+                    'info' => 'Url path prefixes of technical pages and machine requests, one per line. They are counted by day and by path in the summary of the robots. A leading star matches the end of any path, and a star inside matches any characters. Do not add the images (info.json) and the files, that are views.', // @translate
+                ],
+                'attributes' => [
+                    'id' => 'analytics_excluded_paths',
+                    'rows' => 8,
                 ],
             ])
             ->add([

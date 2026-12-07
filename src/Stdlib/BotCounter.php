@@ -28,6 +28,12 @@ class BotCounter
      */
     const TYPE_DECLARED = 'declared';
 
+    /**
+     * Request on an excluded path (technical page, machine request), with the
+     * excluded path as name.
+     */
+    const TYPE_EXCLUDED = 'excluded';
+
     const NAME_MAX_LENGTH = 64;
 
     /**
@@ -80,12 +86,20 @@ class BotCounter
      */
     public function record(string $type, ?string $userAgent): void
     {
+        $this->recordName($type, self::name($userAgent));
+    }
+
+    /**
+     * Count a request with a name.
+     */
+    public function recordName(string $type, string $name): void
+    {
         try {
             $this->connection->executeStatement(
                 'INSERT INTO `analytics_bot_count` (`day`, `type`, `name`, `hits`)
                 VALUES (?, ?, ?, 1)
                 ON DUPLICATE KEY UPDATE `hits` = `hits` + 1',
-                [date('Y-m-d'), $type, self::name($userAgent)]
+                [date('Y-m-d'), $type, substr($name, 0, self::NAME_MAX_LENGTH)]
             );
         } catch (\Doctrine\DBAL\Exception $e) {
         }
@@ -95,7 +109,8 @@ class BotCounter
      * Get the number of requests by type and the most frequent names.
      *
      * @param string $since Date of the first day to take into account.
-     * @return array With keys "totals" (by type) and "names" (hits by name).
+     * @return array With keys "totals" (by type), "names" (hits by name of
+     * robot) and "paths" (hits by excluded path).
      */
     public function summary(string $since, int $limit = 10): array
     {
@@ -106,18 +121,27 @@ class BotCounter
             );
             $names = $this->connection->fetchAllKeyValue(
                 'SELECT `name`, SUM(`hits`) AS `total` FROM `analytics_bot_count`
-                WHERE `day` >= ? AND `name` <> ""
+                WHERE `day` >= ? AND `name` <> "" AND `type` <> ?
                 GROUP BY `name`
                 ORDER BY `total` DESC
                 LIMIT ' . $limit,
-                [$since]
+                [$since, self::TYPE_EXCLUDED]
+            );
+            $paths = $this->connection->fetchAllKeyValue(
+                'SELECT `name`, SUM(`hits`) AS `total` FROM `analytics_bot_count`
+                WHERE `day` >= ? AND `type` = ?
+                GROUP BY `name`
+                ORDER BY `total` DESC
+                LIMIT ' . $limit,
+                [$since, self::TYPE_EXCLUDED]
             );
         } catch (\Doctrine\DBAL\Exception $e) {
-            return ['totals' => [], 'names' => []];
+            return ['totals' => [], 'names' => [], 'paths' => []];
         }
         return [
             'totals' => array_map('intval', $totals),
             'names' => array_map('intval', $names),
+            'paths' => array_map('intval', $paths),
         ];
     }
 

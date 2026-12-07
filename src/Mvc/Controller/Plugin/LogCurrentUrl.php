@@ -7,6 +7,7 @@ use Laminas\Mvc\Controller\Plugin\AbstractPlugin;
 use Omeka\Api\Request;
 use Analytics\Entity\Hit;
 use Analytics\Stdlib\BotCounter;
+use Analytics\Stdlib\ExcludedPaths;
 
 class LogCurrentUrl extends AbstractPlugin
 {
@@ -67,20 +68,19 @@ class LogCurrentUrl extends AbstractPlugin
             return null;
         }
 
-        // Don't log some routes.
-        if (in_array($routeName, [
-            // Omeka S.
-            'install',
-            'migrate',
-            'login',
-            'logout',
-            'create-password',
-            'forgot-password',
-            // Module Access: check of the rights by the image server.
-            'access-authorize',
-            // Module CSS Editor.
-            'site/css-editor',
-        ])) {
+        // The technical pages and the machine requests are not views, so they
+        // are counted separately.
+        /** @var \Laminas\Http\PhpEnvironment\Request $request */
+        $request = $this->services->get('Application')->getMvcEvent()->getRequest();
+        $path = (string) $request->getUri()->getPath();
+        $basePath = (string) $request->getBasePath();
+        if ($basePath !== '' && strpos($path, $basePath) === 0) {
+            $path = substr($path, strlen($basePath));
+        }
+        $excludedPath = ExcludedPaths::find($path, $this->services->get('Omeka\Settings')->get('analytics_excluded_paths') ?: []);
+        if ($excludedPath !== null) {
+            (new BotCounter($this->services->get('Omeka\Connection')))
+                ->recordName(BotCounter::TYPE_EXCLUDED, $excludedPath);
             return null;
         }
 

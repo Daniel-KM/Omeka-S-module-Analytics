@@ -1,7 +1,7 @@
 <?php
 /**
  * @var \Laminas\View\Renderer\PhpRenderer $this
- * @var array $bots With keys "totals" and "names".
+ * @var array $bots With keys "totals", "names" and "paths".
  */
 
 use Analytics\Stdlib\BotCounter;
@@ -25,6 +25,14 @@ $totals = $bots['totals'];
     <ol>
     <?php foreach ($bots['names'] as $name => $hits): ?>
         <li><?= sprintf($translate('%1$s (%2$d requests)'), $escape($name), $hits) ?></li>
+    <?php endforeach; ?>
+    </ol>
+    <?php endif; ?>
+    <?php if ($bots['paths']): ?>
+    <p><?= sprintf($translate('%d requests on excluded paths (technical pages, machine requests), not counted in the hits:'), $totals[BotCounter::TYPE_EXCLUDED] ?? 0) ?></p>
+    <ol>
+    <?php foreach ($bots['paths'] as $path => $hits): ?>
+        <li><?= sprintf($translate('%1$s (%2$d requests)'), $escape($path), $hits) ?></li>
     <?php endforeach; ?>
     </ol>
     <?php endif; ?>
