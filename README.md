@@ -300,6 +300,10 @@ Notes
   challenge), and rebuilds the statistics. The removed hits are archived in the table
   `hit_duplicate`, to check then to empty, or to restore.
 - The [digital objects] are counted like the items and the media.
+- The technical pages and the machine requests (feeds, api, sitemaps, login…)
+  are not counted in the hits, but by day and by path in the summary of the
+  robots. Their paths are set in the main settings, with the same syntax as the
+  exception paths of the module [Bot Challenge].
 - The robots are not counted in the hits, but their requests are counted by day
   in a separate table, and the summary displays them for the last 30 days: the
   challenges of the module [Bot Challenge] without answer and the robots that
