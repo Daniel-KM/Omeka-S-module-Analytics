@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-09 08:45+0000\n"
+"POT-Creation-Date: 2026-12-07 00:00+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -31,7 +31,7 @@ msgstr ""
 msgid "The module %1$s requires PHP %2$s or later."
 msgstr ""
 
-#: Module.php:385 Module.php:456 view/analytics/admin/analytics/index.phtml:20
+#: Module.php:390 Module.php:461 view/analytics/admin/analytics/index.phtml:20
 #: view/analytics/site/analytics/by-field.phtml:39
 #: view/analytics/site/analytics/by-hit.phtml:52
 #: view/analytics/site/analytics/by-item-set.phtml:37
@@ -41,39 +41,39 @@ msgstr ""
 msgid "Analytics"
 msgstr ""
 
-#: Module.php:406
+#: Module.php:411
 #, php-format
 msgid "Views: %d (anonymous: %d / users: %d)"
 msgstr ""
 
-#: Module.php:414
+#: Module.php:419
 #, php-format
 msgid "Position: %d (anonymous: %d / users: %d)"
 msgstr ""
 
-#: Module.php:464 view/analytics/site/analytics/index.phtml:26
+#: Module.php:469 view/analytics/site/analytics/index.phtml:26
 #, php-format
 msgid "Total Hits: %d"
 msgstr ""
 
-#: Module.php:466
+#: Module.php:471
 msgid "Last 30 days"
 msgstr ""
 
-#: Module.php:467
+#: Module.php:472
 msgid "Last 7 days"
 msgstr ""
 
-#: Module.php:468 src/Controller/AnalyticsController.php:82
+#: Module.php:473 src/Controller/AnalyticsController.php:82
 msgid "Last 24 hours"
 msgstr ""
 
-#: Module.php:487 view/analytics/admin/analytics/index.phtml:74
+#: Module.php:492 view/analytics/admin/analytics/index.phtml:74
 #: view/analytics/site/analytics/index.phtml:62
 msgid "Most viewed public pages"
 msgstr ""
 
-#: Module.php:498 Module.php:516 Module.php:532
+#: Module.php:503 Module.php:521 Module.php:537
 #: view/analytics/site/analytics/index.phtml:68
 #: view/analytics/site/analytics/index.phtml:86
 #: view/analytics/site/analytics/index.phtml:104
@@ -82,36 +82,36 @@ msgstr ""
 msgid "%s (%d views)"
 msgstr ""
 
-#: Module.php:508
+#: Module.php:513
 msgid "Most viewed public item"
 msgstr ""
 
-#: Module.php:524
+#: Module.php:529
 msgid "Most viewed public item set"
 msgstr ""
 
-#: Module.php:540
+#: Module.php:545
 msgid "Most downloaded file"
 msgstr ""
 
-#: Module.php:548 view/analytics/site/analytics/index.phtml:122
+#: Module.php:553 view/analytics/site/analytics/index.phtml:122
 #, php-format
 msgid "%s (%d downloads)"
 msgstr ""
 
-#: Module.php:556
+#: Module.php:561
 msgid "Most frequent fields"
 msgstr ""
 
-#: Module.php:560
+#: Module.php:565
 msgid "Referrer"
 msgstr ""
 
-#: Module.php:562
+#: Module.php:567
 msgid "User Agent"
 msgstr ""
 
-#: Module.php:569
+#: Module.php:574
 #, php-format
 msgid "%s: None"
 msgstr ""
@@ -426,9 +426,16 @@ msgid ""
 "%3$d answers, %4$d declared robots]."
 msgstr ""
 
-#: view/common/analytics-bots.phtml:27
+#: view/common/analytics-bots.phtml:27 view/common/analytics-bots.phtml:35
 #, php-format
 msgid "%1$s (%2$d requests)"
+msgstr ""
+
+#: view/common/analytics-bots.phtml:32
+#, php-format
+msgid ""
+"%d requests on excluded paths (technical pages, machine requests), not "
+"counted in the hits:"
 msgstr ""
 
 #: view/common/analytics-nav.phtml:24
@@ -534,7 +541,7 @@ msgid ""
 "groups of the ipv6."
 msgstr ""
 
-#: data/scripts/upgrade.php:188
+#: data/scripts/upgrade.php:189
 msgid ""
 "The hits of files are now deduplicated: the probe, the ranges of an audio or "
 "video file, the preload of a player and the replays by the same visitor "
@@ -545,7 +552,7 @@ msgid ""
 "audio and video files, as a heat map."
 msgstr ""
 
-#: data/scripts/upgrade.php:194
+#: data/scripts/upgrade.php:195
 msgid ""
 "The past statistics of files and images remain overcounted until you run the "
 "task \"Analytics: Clean hits\", available as a checkbox in the main settings "
@@ -556,19 +563,35 @@ msgid ""
 "restore."
 msgstr ""
 
-#: data/scripts/upgrade.php:237
+#: data/scripts/upgrade.php:252
 msgid ""
 "The job #{job_id} is still starting. It may need to be relaunched manually "
 "with the task \"Analytics: Update indexes\" of the module Easy Admin."
 msgstr ""
 
-#: data/scripts/upgrade.php:250
+#: data/scripts/upgrade.php:265
 msgid ""
 "The indexes of the table of hits are being updated in a background job "
 "(#{job_id}): a composite index on the url and the date is added, then the "
 "useless indexes (ip, referrer, user agent, accepted languages) are removed, "
 "so the recording of the hits is quicker. It may take a long time on a big "
 "table, but the site remains available."
+msgstr ""
+
+#: data/scripts/upgrade.php:276
+msgid ""
+"The thumbnails (large, medium, square) are no longer counted as downloads. "
+"The past statistics of medias remain overcounted until you run the task "
+"\"Analytics: Clean hits\", available as a checkbox in the main settings and "
+"in the module Easy Admin: it removes the past hits of thumbnails and "
+"rebuilds the statistics."
+msgstr ""
+
+#: data/scripts/upgrade.php:283
+msgid ""
+"A new option allows to set the url paths of technical pages and machine "
+"requests (feeds, api, sitemaps, etc.): they are no longer counted as hits, "
+"but by day and by path in the summary of the robots."
 msgstr ""
 
 #: Module.php:73
@@ -606,7 +629,7 @@ msgid ""
 "removed during uninstall."
 msgstr ""
 
-#: Module.php:597
+#: Module.php:602
 msgid ""
 "Cleaning past hits in background (job #{job_id}): deduplication of the "
 "files, removal of the regions of the images, rebuild of the statistics. The "
@@ -614,14 +637,14 @@ msgid ""
 "the table \"hit_duplicate\"."
 msgstr ""
 
-#: Module.php:609
+#: Module.php:614
 msgid ""
 "Automatic management of .htaccess is disabled in config "
 "(analytics_htaccess_skip). The download rule must be configured manually "
 "(vhost, or another tool)."
 msgstr ""
 
-#: Module.php:638
+#: Module.php:640
 msgid ""
 "Proxy headers (X-Forwarded-For/X-Real-IP) are received from {peer}, that is "
 "not a trusted proxy, so they are ignored and the hits log the ip of the "
@@ -629,17 +652,17 @@ msgid ""
 "reverse proxies of the main settings."
 msgstr ""
 
-#: Module.php:670
+#: Module.php:672
 msgid "The file .htaccess is not readable at the root of Omeka."
 msgstr ""
 
-#: Module.php:712
+#: Module.php:714
 msgid ""
 "A legacy .htaccess rule tracks file types \"{types}\" but is not managed by "
 "the module. Save the settings to convert it to the managed format."
 msgstr ""
 
-#: Module.php:722
+#: Module.php:724
 msgid ""
 "The file .htaccess is not writable, so the rule for types \"{types}\" set "
 "below could not be applied. Add the following lines manually in the "
@@ -647,69 +670,69 @@ msgid ""
 "{line_break}{rule}"
 msgstr ""
 
-#: Module.php:734
+#: Module.php:736
 msgid ""
 "No .htaccess rule is set to track downloads. To count file downloads, add "
 "the following lines in the file .htaccess at the root of Omeka, just after "
 "\"RewriteEngine On\":{line_break}{rule}"
 msgstr ""
 
-#: Module.php:770
+#: Module.php:772
 msgid ""
 "The file .htaccess is not writable. Add the following lines manually in the "
 "file .htaccess at the root of Omeka, just after \"RewriteEngine On\":"
 "{line_break}{rule}"
 msgstr ""
 
-#: Module.php:780
+#: Module.php:782
 msgid ""
 "The file .htaccess is not writable. Remove the lines starting with \"{marker}"
 "\" manually from the file .htaccess at the root of Omeka."
 msgstr ""
 
-#: Module.php:793
+#: Module.php:795
 msgid "File types {types} are tracked through the module Access rewrite rule."
 msgstr ""
 
-#: Module.php:800
+#: Module.php:802
 msgid "The .htaccess rule has been updated to track file types: {types}."
 msgstr ""
 
-#: Module.php:805
+#: Module.php:807
 msgid "The .htaccess rule for download tracking has been removed."
 msgstr ""
 
-#: Module.php:820
+#: Module.php:822
 msgid "Analytics: Index statistics (needed only after direct import)"
 msgstr ""
 
-#: Module.php:821
+#: Module.php:823
 msgid ""
 "Analytics: Clean past hits (deduplicate files, remove regions of images)"
 msgstr ""
 
-#: Module.php:822
+#: Module.php:824
 msgid "Analytics: Update the indexes of the tables of hits and stats"
 msgstr ""
 
-#: Module.php:828
+#: Module.php:830
 msgid "Analytics: Reindex"
 msgstr ""
 
-#: Module.php:829
+#: Module.php:831
 msgid ""
 "Index the analytics statistics (needed only after a direct database import)."
 msgstr ""
 
-#: Module.php:831
+#: Module.php:833
 msgid "Index"
 msgstr ""
 
-#: Module.php:835
+#: Module.php:837
 msgid "Analytics: Clean hits"
 msgstr ""
 
-#: Module.php:836
+#: Module.php:838
 msgid ""
 "Deduplicate the past hits of files (same visitor within the deduplication "
 "window) and remove the hits of the regions of the images (tiles) and of the "
@@ -719,30 +742,30 @@ msgid ""
 "restore."
 msgstr ""
 
-#: Module.php:838
+#: Module.php:840
 msgid "Clean"
 msgstr ""
 
-#: Module.php:842
+#: Module.php:844
 msgid "Analytics: Update indexes"
 msgstr ""
 
-#: Module.php:843
+#: Module.php:845
 msgid ""
 "Add the composite index on the url and the date of the hits, then remove the "
 "useless indexes of the tables of hits and stats. It may take a long time on "
 "a big table, but the site remains available."
 msgstr ""
 
-#: Module.php:889
+#: Module.php:891
 msgid "Update of aggregated statistics: Start"
 msgstr ""
 
-#: Module.php:893
+#: Module.php:895
 msgid "Update of aggregated statistics: Ended."
 msgstr ""
 
-#: src/Mvc/Controller/Plugin/LogCurrentUrl.php:197
+#: src/Mvc/Controller/Plugin/LogCurrentUrl.php:201
 msgid "Exception when storing hit/stat: {message}"
 msgstr ""
 
@@ -771,19 +794,19 @@ msgstr ""
 msgid "Unable to add index `{index}` on table `{table}`: {message}"
 msgstr ""
 
-#: src/Job/UpdateDatabaseIndexes.php:94
+#: src/Job/UpdateDatabaseIndexes.php:95
 msgid "Index `{index}` added on table `{table}`."
 msgstr ""
 
-#: src/Job/UpdateDatabaseIndexes.php:113
+#: src/Job/UpdateDatabaseIndexes.php:114
 msgid "Unable to remove index `{index}` on table `{table}`: {message}"
 msgstr ""
 
-#: src/Job/UpdateDatabaseIndexes.php:119
+#: src/Job/UpdateDatabaseIndexes.php:120
 msgid "Index `{index}` removed from table `{table}`."
 msgstr ""
 
-#: src/Job/UpdateDatabaseIndexes.php:126
+#: src/Job/UpdateDatabaseIndexes.php:127
 msgid "The indexes of the tables of hits and stats are updated."
 msgstr ""
 
@@ -823,23 +846,23 @@ msgid ""
 "INTO hit SELECT * FROM hit_duplicate\"."
 msgstr ""
 
-#: src/Job/CleanHits.php:129
+#: src/Job/CleanHits.php:131
 msgid "Searching the hits of the regions of the images."
 msgstr ""
 
-#: src/Job/CleanHits.php:154
+#: src/Job/CleanHits.php:162
 msgid "{count}/{total} hits of regions removed."
 msgstr ""
 
-#: src/Job/CleanHits.php:161
+#: src/Job/CleanHits.php:169
 msgid ""
-"Removal of the hits of the parts of medias (regions of images, alto, "
-"annotations and hocr of the pages) and of the technical requests (checks of "
-"rights, bot challenge): hits removed and archived in the table "
+"Removal of the hits of the parts of medias (regions of images, thumbnails, "
+"alto, annotations and hocr of the pages) and of the technical requests "
+"(checks of rights, bot challenge): hits removed and archived in the table "
 "\"hit_duplicate\": {count}. The view of an image is its info.json now."
 msgstr ""
 
-#: src/Job/CleanHits.php:174
+#: src/Job/CleanHits.php:182
 msgid "Rebuilding the statistics from the remaining hits."
 msgstr ""
 
@@ -921,22 +944,22 @@ msgstr ""
 msgid "Until"
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:41
+#: src/Form/SettingsFieldset.php:42
 msgid "Do not modify .htaccess (manage Apache redirections manually)"
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:42
+#: src/Form/SettingsFieldset.php:43
 msgid ""
 "When checked, the module will not write or update the rewrite rule in the "
 "root .htaccess. Add the rules manually (vhost or .htaccess) to redirect file "
 "requests through the download controller."
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:53
+#: src/Form/SettingsFieldset.php:54
 msgid "File types to track downloads via .htaccess"
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:54
+#: src/Form/SettingsFieldset.php:55
 msgid ""
 "Select the file types that should be tracked by an Apache rewrite rule in "
 "the root .htaccess. The rule redirects direct file access through the "
@@ -945,45 +968,45 @@ msgid ""
 "Analytics directly."
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:72
+#: src/Form/SettingsFieldset.php:73
 msgid "Custom file paths to track via .htaccess"
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:73
+#: src/Form/SettingsFieldset.php:74
 msgid ""
 "Additional file subdirectories to track, for example for the module "
 "DerivativeMedia (mp3, mp4, etc.). Separate paths with spaces."
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:86
+#: src/Form/SettingsFieldset.php:87
 msgid "Level of privacy for new hits"
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:89
+#: src/Form/SettingsFieldset.php:90
 msgid "Hashed IP"
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:90
+#: src/Form/SettingsFieldset.php:91
 msgid "Partial IP (first hex)"
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:91
+#: src/Form/SettingsFieldset.php:92
 msgid "Partial IP (first 2 hexs)"
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:92
+#: src/Form/SettingsFieldset.php:93
 msgid "Partial IP (first 3 hexs)"
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:93
+#: src/Form/SettingsFieldset.php:94
 msgid "Clear IP"
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:106
+#: src/Form/SettingsFieldset.php:107
 msgid "Minutes to count the requests of a file by a visitor as a single hit"
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:107
+#: src/Form/SettingsFieldset.php:108
 msgid ""
 "A file is requested many times for a single view: probe, ranges of an audio "
 "or video file, preload, replay. A long media read continuously still counts "
@@ -991,13 +1014,13 @@ msgid ""
 "books. Empty or zero disables the deduplication."
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:119
+#: src/Form/SettingsFieldset.php:120
 msgid ""
 "Record the requested zones of images and parts of audio and video files "
 "(heat map)"
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:120
+#: src/Form/SettingsFieldset.php:121
 msgid ""
 "The requests of the tiles of the images and the partial requests of the "
 "audio and video files are aggregated by month in the table "
@@ -1005,57 +1028,69 @@ msgid ""
 "parts. They are never counted as hits."
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:131
+#: src/Form/SettingsFieldset.php:132
+msgid "Url paths not counted as hits"
+msgstr ""
+
+#: src/Form/SettingsFieldset.php:133
+msgid ""
+"Url path prefixes of technical pages and machine requests, one per line. "
+"They are counted by day and by path in the summary of the robots. A leading "
+"star matches the end of any path, and a star inside matches any characters. "
+"Do not add the images (info.json) and the files, that are views."
+msgstr ""
+
+#: src/Form/SettingsFieldset.php:145
 msgid "Include crawlers/bots"
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:132
+#: src/Form/SettingsFieldset.php:146
 msgid ""
 "By checking this box, all hits which user agent contains the term \"bot\", "
 "\"crawler\", \"spider\", etc. will be included."
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:144
+#: src/Form/SettingsFieldset.php:158
 msgid "User status for admin pages"
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:146 src/Form/SettingsFieldset.php:162
+#: src/Form/SettingsFieldset.php:160 src/Form/SettingsFieldset.php:176
 msgid "Total hits"
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:148 src/Form/SettingsFieldset.php:164
+#: src/Form/SettingsFieldset.php:162 src/Form/SettingsFieldset.php:178
 msgid "Identified users"
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:160
+#: src/Form/SettingsFieldset.php:174
 msgid "User status for public pages"
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:176
+#: src/Form/SettingsFieldset.php:190
 msgid "Disable analytics on admin dashboard"
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:187
+#: src/Form/SettingsFieldset.php:201
 msgid "Results per page (admin)"
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:199
+#: src/Form/SettingsFieldset.php:213
 msgid "Results per page (public)"
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:212
+#: src/Form/SettingsFieldset.php:226
 msgid "Allow public to access analytics summary"
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:223
+#: src/Form/SettingsFieldset.php:237
 msgid "Allow public to access detailled analytics"
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:239
+#: src/Form/SettingsFieldset.php:253
 msgid "Clean past hits once (deduplicate files, remove regions of images)"
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:240
+#: src/Form/SettingsFieldset.php:254
 msgid ""
 "Run the task that deduplicates the past hits of files and removes the hits "
 "of the regions of the images (tiles), then rebuilds the statistics, so the "
